@@ -3,6 +3,7 @@ const ROOT_ORIGIN = 'https://www-7r1.pages.dev';
 
 const ROUTES = {
   '/tinta': 'https://tinta-69x.pages.dev',
+  '/poster': 'https://poster-6da.pages.dev',
   '/intemperie': 'https://lucasramosuy.github.io/intemperie',
   '/simuladores': 'https://simuladores.lucas-space.workers.dev/simuladores',
       '/2048': 'https://2048-5iz.pages.dev',
@@ -64,7 +65,7 @@ async function posthogProxy(request, path, ctx) {
 
 // Public document navigation only. Never turn private routes, API or missing assets into HTML.
 const PUBLIC_404_PATHS = new Set(['links', 'intemperie', 'simuladores', '2048', 'snake',
-  'normativa', 'profe', 'amargometro', 'edicion', 'rebote', 'mes']);
+  'normativa', 'profe', 'amargometro', 'edicion', 'rebote', 'mes', 'poster']);
 function isPublicNavigation(request) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return false;
   const path = new URL(request.url).pathname;

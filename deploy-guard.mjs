@@ -3,9 +3,9 @@ import {readFile, writeFile} from 'node:fs/promises';
 const account = 'f66373a49d42210eded48739ed762afa';
 const zone = '1b45195369f2fa2fd6993ff365431d3c';
 const base = `https://api.cloudflare.com/client/v4`;
-// Rutas live antes de agregar /tinta*; y rutas finales tras el deploy.
-export const baselineRoutes = ['lucasramos.uy/2048*', 'lucasramos.uy/amargometro*', 'lucasramos.uy/edicion*', 'lucasramos.uy/intemperie*', 'lucasramos.uy/normativa*', 'lucasramos.uy/profe*', 'lucasramos.uy/rebote*', 'lucasramos.uy/simuladores*', 'lucasramos.uy/snake*', 'lucasramos.uy/mes*'];
-export const expectedRoutes = [...baselineRoutes, 'lucasramos.uy/tinta*'];
+// Rutas live antes de agregar /poster*; y rutas finales tras el deploy.
+export const baselineRoutes = ['lucasramos.uy/2048*', 'lucasramos.uy/amargometro*', 'lucasramos.uy/edicion*', 'lucasramos.uy/intemperie*', 'lucasramos.uy/normativa*', 'lucasramos.uy/profe*', 'lucasramos.uy/rebote*', 'lucasramos.uy/simuladores*', 'lucasramos.uy/snake*', 'lucasramos.uy/mes*', 'lucasramos.uy/tinta*'];
+export const expectedRoutes = [...baselineRoutes, 'lucasramos.uy/poster*'];
 export function normalizeRoutes(routes) {
   return routes.map(({pattern, script, request_limit_fail_open}) => ({pattern, script:script ?? null, request_limit_fail_open:request_limit_fail_open ?? false})).sort((a,b)=>a.pattern.localeCompare(b.pattern));
 }
