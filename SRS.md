@@ -49,3 +49,8 @@ Aceptación: tests aislados para vacío/whitespace, página propia, JSON, assets
 ## Retirada de mes. (2027-01-01)
 
 Se elimina la ruta explícita `/mes*` y su upstream de GitHub Pages. El estado previo permitido por el guard contiene doce rutas propias; el final contiene once, exactamente las mismas salvo `/mes*`. Se conserva la asignación de todos los demás Workers y la lógica de fallback global.
+
+
+## Ruta directa para Simuladores (2027-01-01)
+
+`lucasramos.uy/simuladores*` se transfirió al Worker `simuladores`, para poder cerrar su origen `workers.dev` y conservar Cloudflare Access y WAF del dominio. El proxy no debe declarar ni reenviar esta ruta. El guard verifica su asignación antes y después; las otras diez rutas propias y los demás Workers se preservan.

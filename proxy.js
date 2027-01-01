@@ -5,7 +5,6 @@ const ROUTES = {
   '/tinta': 'https://tinta-69x.pages.dev',
   '/poster': 'https://poster-6da.pages.dev',
   '/intemperie': 'https://lucasramosuy.github.io/intemperie',
-  '/simuladores': 'https://simuladores.lucas-space.workers.dev/simuladores',
       '/2048': 'https://2048-5iz.pages.dev',
       '/normativa/leydle': 'https://leydle.pages.dev',
           '/snake': 'https://snake-czg.pages.dev',
@@ -63,7 +62,7 @@ async function posthogProxy(request, path, ctx) {
 }
 
 // Public document navigation only. Never turn private routes, API or missing assets into HTML.
-const PUBLIC_404_PATHS = new Set(['links', 'intemperie', 'simuladores', '2048', 'snake',
+const PUBLIC_404_PATHS = new Set(['links', 'intemperie', '2048', 'snake',
   'normativa', 'profe', 'amargometro', 'edicion', 'rebote', 'poster']);
 function isPublicNavigation(request) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return false;
@@ -163,6 +162,8 @@ function edgeCache(prefix, pathname, method) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // Simuladores has its own route. Fail closed on the proxy's alternate hostname.
+    if (url.pathname === '/simuladores' || url.pathname.startsWith('/simuladores/')) return new Response('Not found', {status:404, headers:{'Cache-Control':'no-store'}});
     if (url.pathname === `${INGEST}/s`) return sentryTunnel(request);
     if (url.pathname.startsWith(`${INGEST}/p/`)) return posthogProxy(request, url.pathname.slice(`${INGEST}/p`.length), ctx);
 

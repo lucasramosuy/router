@@ -3,9 +3,9 @@ import {readFile, writeFile} from 'node:fs/promises';
 const account = 'f66373a49d42210eded48739ed762afa';
 const zone = '1b45195369f2fa2fd6993ff365431d3c';
 const base = `https://api.cloudflare.com/client/v4`;
-// Rutas live antes de retirar mes.; y rutas finales tras el deploy.
-export const baselineRoutes = ['lucasramos.uy/2048*', 'lucasramos.uy/amargometro*', 'lucasramos.uy/edicion*', 'lucasramos.uy/intemperie*', 'lucasramos.uy/normativa*', 'lucasramos.uy/profe*', 'lucasramos.uy/rebote*', 'lucasramos.uy/simuladores*', 'lucasramos.uy/snake*', 'lucasramos.uy/mes*', 'lucasramos.uy/tinta*', 'lucasramos.uy/poster*'];
-export const expectedRoutes = baselineRoutes.filter(pattern => pattern !== 'lucasramos.uy/mes*');
+// Rutas propias de proxy tras transferir Simuladores a su Worker.
+export const expectedRoutes = ['lucasramos.uy/2048*', 'lucasramos.uy/amargometro*', 'lucasramos.uy/edicion*', 'lucasramos.uy/intemperie*', 'lucasramos.uy/normativa*', 'lucasramos.uy/profe*', 'lucasramos.uy/rebote*', 'lucasramos.uy/snake*', 'lucasramos.uy/tinta*', 'lucasramos.uy/poster*'];
+export const baselineRoutes = [...expectedRoutes];
 export function normalizeRoutes(routes) {
   return routes.map(({pattern, script, request_limit_fail_open}) => ({pattern, script:script ?? null, request_limit_fail_open:request_limit_fail_open ?? false})).sort((a,b)=>a.pattern.localeCompare(b.pattern));
 }
@@ -36,7 +36,9 @@ export async function run(mode) {
   if(!allowed.includes(key(own))) throw new Error('Proxy routes changed. Stop and reconcile; do not overwrite dashboard changes.');
   const tinta=routes.find(r=>r.pattern==='lucasramos.uy/tinta*' && r.script!=='proxy');
   if(tinta) throw new Error('lucasramos.uy/tinta* belongs to another Worker. Stop and reconcile.');
-  // Solo se comparan las rutas de otros Workers: las del proxy cambian a propósito (retirada de mes*).
+  const sim=routes.filter(r=>r.pattern==='lucasramos.uy/simuladores*');
+  if(sim.length!==1 || sim[0].script!=='simuladores') throw new Error('Simuladores must remain on its own Worker. Stop and reconcile.');
+  // Comparar también todas las asignaciones de otros Workers.
   const normalized=normalizeRoutes(routes.filter(r=>r.script!=='proxy'));
   const file=`${process.env.RUNNER_TEMP ?? '/tmp'}/router-route-baseline.json`;
   if(mode==='pre') await writeFile(file,JSON.stringify(normalized));
