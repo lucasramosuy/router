@@ -115,3 +115,5 @@ test('ruta retirada no usa GitHub Pages y no afecta prefijos similares',async()=
   }
  } finally {globalThis.fetch=previous;}
 });
+
+ test('Simuladores no se sirve por la URL alternativa de proxy',async()=>{const previous=globalThis.fetch;try{let seen=[];globalThis.fetch=async req=>{seen.push(new Request(req));return new Response('not found',{status:404});};const r=await worker.fetch(new Request('https://proxy.example.workers.dev/simuladores/editor/'),{},{});assert.equal(r.status,404);assert.ok(seen.every(x=>!x.url.includes('simuladores.lucas-space.workers.dev')));}finally{globalThis.fetch=previous;}});
