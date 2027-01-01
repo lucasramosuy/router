@@ -54,3 +54,8 @@ Se elimina la ruta explícita `/mes*` y su upstream de GitHub Pages. El estado p
 ## Ruta directa para Simuladores (2027-01-01)
 
 `lucasramos.uy/simuladores*` se transfirió al Worker `simuladores`, para poder cerrar su origen `workers.dev` y conservar Cloudflare Access y WAF del dominio. El proxy no debe declarar ni reenviar esta ruta. El guard verifica su asignación antes y después; las otras diez rutas propias y los demás Workers se preservan.
+
+
+## Cierre del origen alternativo de proxy (2027-01-01)
+
+El Worker `proxy` solo debe responder a sus diez rutas propias de `lucasramos.uy`. `workers_dev = false` y `preview_urls = false` quedan declarados en Wrangler y comprobados por el guard antes y después de cada deploy. No cambia ninguna ruta ni el código del proxy.

@@ -12,7 +12,7 @@ export function normalizeRoutes(routes) {
 export function assertSettings(s, sub, schedules) {
   const expected = {compatibility_date:'2026-09-23', compatibility_flags:[], bindings:[], logpush:false, tail_consumers:[]};
   for (const [key,value] of Object.entries(expected)) if (JSON.stringify(s[key] ?? []) !== JSON.stringify(value)) throw new Error(`Remote ${key} changed. Reconcile configuration before deploying.`);
-  if (!sub.enabled || sub.previews_enabled) throw new Error('Remote workers.dev settings changed.');
+  if (sub.enabled !== false || sub.previews_enabled !== false) throw new Error('Remote workers.dev settings changed.');
   if (schedules.schedules.length) throw new Error('Remote cron triggers changed.');
   if (s.placement?.mode && s.placement.mode !== 'off') throw new Error('Remote placement changed.');
   const o=s.observability;
