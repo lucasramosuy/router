@@ -102,3 +102,16 @@ test('profe: el navegador recibe el mismo TTL corto que el edge, no el de 4 hora
     assert.equal(otro.headers.get('Cache-Control'), 'max-age=14400');
   } finally { globalThis.fetch = previous; }
 });
+
+// Retired site no longer matches an explicit upstream or public 404 allowlist.
+test('ruta retirada no usa GitHub Pages y no afecta prefijos similares',async()=>{
+ const previous=globalThis.fetch;
+ try {
+  for(const p of ['/mes','/mes/','/mes/app.mjs','/mes-otro/','/mesano/']){
+   const seen=[];
+   globalThis.fetch=async req=>{seen.push(new Request(req)); return new Response('root');};
+   const r=await worker.fetch(new Request('https://lucasramos.uy'+p,{headers:{cookie:'a=b'}}),{},{});
+   assert.equal(r.status,200);assert.equal(seen[0].url,'https://www-7r1.pages.dev'+p);assert.equal(seen[0].headers.get('cookie'),null);
+  }
+ } finally {globalThis.fetch=previous;}
+});

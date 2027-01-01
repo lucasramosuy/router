@@ -12,10 +12,12 @@ test('route normalization retains other Workers and detects changed assignments'
  const a=[{pattern:'lucasramos.uy/profe*',script:'proxy'},{pattern:'lucasramos.uy/qr*',script:'qr-studio'}];
  assert.deepEqual(normalizeRoutes(a),normalizeRoutes([...a].reverse()));
  assert.notDeepEqual(normalizeRoutes(a),normalizeRoutes([a[0],{...a[1],script:'proxy'}]));
- assert.equal(expectedRoutes.length,12);
+ assert.equal(expectedRoutes.length,11);
  assert.ok(expectedRoutes.includes('lucasramos.uy/poster*'));
  assert.ok(baselineRoutes.includes('lucasramos.uy/tinta*'));
- assert.equal(baselineRoutes.length,11);
+ assert.ok(baselineRoutes.includes('lucasramos.uy/mes*'));
+ assert.deepEqual(expectedRoutes,baselineRoutes.filter(p=>p!=='lucasramos.uy/mes*'));
+ assert.equal(baselineRoutes.length,12);
 });
 
 async function withCloudflare(proxyPatterns, others, fn){
@@ -25,7 +27,7 @@ async function withCloudflare(proxyPatterns, others, fn){
  process.env.CLOUDFLARE_API_TOKEN='x';
  try { await fn(); } finally { globalThis.fetch=real; }
 }
-test('pre acepta el estado anterior y el final; post exige /poster*',async()=>{
+test('pre acepta el estado anterior y el final; post exige ausencia de /mes*',async()=>{
  const others=[{pattern:'lucasramos.uy/links',script:'links'}];
  await withCloudflare(baselineRoutes,others,()=>run('pre'));
  await withCloudflare(expectedRoutes,others,()=>run('pre'));
