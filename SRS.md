@@ -44,3 +44,8 @@ No aplica a API, ingest, assets, fuentes, rutas con extensiones o escapes de por
 `/links` y `/links/*` tienen Worker propio y no atraviesan proxy: ese caso necesita su implementación aparte. La inclusión de links en la allowlist NO modifica ninguna route de Cloudflare. Se preservan íntegros los 404 propios de Profe y Normativa. No se cambian wrangler.toml, guard, rutas ni settings.
 
 Aceptación: tests aislados para vacío/whitespace, página propia, JSON, assets, API, rutas privadas, método POST, HEAD, contenido grande y fallo del fallback. Playtest local del handler contra upstreams reales y capturas desktop/390 del resultado; PR valida sin deploy y merge a main publica automáticamente.
+
+
+## Retirada de mes. (2027-01-01)
+
+Se elimina la ruta explícita `/mes*` y su upstream de GitHub Pages. El estado previo permitido por el guard contiene doce rutas propias; el final contiene once, exactamente las mismas salvo `/mes*`. Se conserva la asignación de todos los demás Workers y la lógica de fallback global.
